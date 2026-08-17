@@ -7,28 +7,338 @@
   <meta name="description" content="Protótipo de landing page para o Espaço Elias Affonso, em São Lourenço/MG.">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
-    :root{--ink:#07394b;--deep:#052b3a;--blue:#1b6079;--aqua:#96c6cf;--paper:#f8f8f3;--sand:#e9e4d8;--muted:#61747b;--line:rgba(7,57,75,.15)}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif} a{text-decoration:none;color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 32px}
-    .top{background:var(--deep);color:#edf5f3;padding:13px 0;font-size:12px;letter-spacing:.04em}.top .wrap{display:flex;justify-content:space-between;gap:16px}.top span:last-child{opacity:.82}
-    header{height:86px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:52px;border:2px solid var(--ink);border-radius:50% 50% 48% 48% / 58% 58% 42% 42%;position:relative;transform:rotate(45deg)}.mark:before,.mark:after{content:"";position:absolute;border:1.6px solid var(--ink);border-radius:50% 50% 40% 40%}.mark:before{inset:8px 13px 8px 8px}.mark:after{inset:12px 8px 7px 13px}.brand-text{line-height:1}.brand-text strong{display:block;font-family:"Playfair Display",serif;font-size:21px;font-weight:600;letter-spacing:-.04em}.brand-text small{text-transform:uppercase;font-size:8px;letter-spacing:.18em}header nav{font-size:13px;color:#365b66;white-space:nowrap}header nav a{display:inline-block;margin:0 14px}header nav a:first-child{margin-left:0}header nav a:last-child{margin-right:0}header nav a:hover{color:var(--ink)}.cta{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:white;padding:14px 21px;border-radius:2px;font-size:13px;font-weight:700;transition:.2s}.cta:hover{transform:translateY(-2px);background:#0c4b60}.cta.light{background:transparent;color:var(--ink)}
-    .hero{min-height:610px;position:relative;overflow:hidden;background:linear-gradient(112deg,#e4ece8 0%,#f8f8f3 50%,#dae9e7 100%)}.hero:after{content:"";position:absolute;width:610px;height:610px;border-radius:50%;right:-170px;bottom:-300px;background:rgba(27,96,121,.12)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;min-height:524px;align-items:center;gap:45px;position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700;color:#397187}.eyebrow:before{content:"";width:32px;height:1px;background:currentColor}.hero h1,.section-title{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-.055em;margin:17px 0;color:var(--deep)}.hero h1{font-size:clamp(46px,6vw,75px);line-height:.98;max-width:680px}.hero h1 em{font-style:italic;color:#28708a}.hero p{max-width:520px;font-size:17px;line-height:1.65;color:#42616a;margin:0 0 29px}.hero-actions{display:flex;align-items:center;gap:22px}.text-link{font-weight:700;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:4px}.hero-art{height:430px;position:relative}.photo-shape{position:absolute;inset:13px 20px 0 64px;background:linear-gradient(155deg,#b9d9d6,#e9e5d8 52%,#397c90);border-radius:170px 170px 15px 15px;overflow:hidden}.photo-shape:after{content:"";position:absolute;inset:37px;background:rgba(248,248,243,.22);border:1px solid rgba(255,255,255,.5);border-radius:140px 140px 9px 9px}.leaf-art{position:absolute;z-index:2;width:155px;height:195px;border:2px solid rgba(7,57,75,.7);border-radius:100% 0 100% 0;transform:rotate(-45deg);left:0;bottom:6px}.leaf-art:before{content:"";position:absolute;inset:28px;border:1px solid rgba(7,57,75,.6);border-radius:100% 0 100% 0}.art-label{position:absolute;z-index:3;right:0;bottom:32px;background:var(--paper);padding:15px 19px;width:185px;font-size:12px;line-height:1.5;color:#557079}.art-label b{display:block;color:var(--ink);font-size:13px}.proof{border-top:1px solid var(--line);padding:18px 0 20px;display:flex;gap:26px;align-items:center}.stars{color:#b3882a;letter-spacing:2px;font-size:15px}.proof strong{font-size:13px}.proof span{font-size:12px;color:var(--muted)}
-    .stats{background:var(--deep);color:#fff;padding:49px 0}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr)}.stat{padding:4px 38px;border-right:1px solid rgba(255,255,255,.18)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat b{font-family:"Playfair Display",serif;font-size:42px;font-weight:500;display:block;letter-spacing:-.06em}.stat span{font-size:13px;line-height:1.5;opacity:.78;max-width:190px;display:block}
-    section{padding:110px 0}.intro{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:end}.section-title{font-size:clamp(37px,4vw,56px);line-height:1.05}.intro p{line-height:1.75;color:#597078;margin:0 0 17px}.values{padding-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:44px}.value{padding:24px 24px 20px 0;border-right:1px solid var(--line);margin-right:24px}.value:last-child{border:0}.num{font-family:"Playfair Display",serif;font-size:18px;color:#4c92a2}.value h3{font-size:16px;margin:18px 0 9px}.value p{font-size:13px;line-height:1.55;color:#60777e;margin:0}.care{background:#e8f0ed}.care-head{display:flex;justify-content:space-between;align-items:end;gap:40px}.care-head p{max-width:370px;color:#577079;font-size:14px;line-height:1.65}.treatments{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:47px}.treatment{border:1px solid rgba(7,57,75,.16);padding:25px 22px;min-height:150px;background:rgba(255,255,255,.35);transition:.2s}.treatment:hover{background:#fff;transform:translateY(-4px)}.treatment i{font-style:normal;font-family:"Playfair Display",serif;color:#4c92a2;font-size:22px}.treatment h3{margin:25px 0 0;font-size:16px}.care-note{font-size:12px;color:#6d8185;margin:20px 0 0}
-    .story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.story-visual{height:430px;background:linear-gradient(155deg,#174d5c,#8dbec2);position:relative;overflow:hidden}.story-visual:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.45);border-radius:50%;top:42px;left:70px}.story-visual:after{content:"";position:absolute;width:230px;height:290px;border:1px solid rgba(255,255,255,.5);border-radius:50% 50% 0 0;right:-45px;bottom:-105px}.quote{background:var(--paper);position:absolute;z-index:1;left:35px;bottom:34px;padding:22px;width:230px;font-family:"Playfair Display",serif;font-size:21px;line-height:1.18}.story p{color:#587078;line-height:1.75}.signature{font-family:"Playfair Display",serif;font-style:italic;font-size:25px;margin-top:22px;color:#27677b}.reviews{background:#fff;padding:100px 0}.reviews-top{display:flex;justify-content:space-between;align-items:end}.rating{font-family:"Playfair Display",serif;font-size:35px}.rating small{font-family:"DM Sans",sans-serif;font-size:12px;color:#667a80;margin-left:8px}.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}.review{padding:30px;background:var(--paper);border-top:2px solid #9bc8cc}.review p{font-family:"Playfair Display",serif;font-size:20px;line-height:1.36;margin:18px 0 27px}.review b{font-size:13px}.review span{font-size:12px;color:#6b8187;display:block;margin-top:4px}
-    footer{background:var(--deep);color:#ecf2f0;padding:89px 0 24px}.footer-main{display:grid;grid-template-columns:1.35fr .65fr .65fr;gap:55px}.footer-main h2{font-family:"Playfair Display",serif;font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.05em;margin:0 0 22px}.footer-main p,.footer-main li{font-size:13px;line-height:1.75;opacity:.76}.footer-main ul{list-style:none;padding:0;margin:0}.footer-main h4{text-transform:uppercase;font-size:10px;letter-spacing:.17em;margin:9px 0 15px;color:#98c6cb}.footer-bottom{margin-top:70px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;font-size:11px;opacity:.62}
-    @media(max-width:760px){.wrap{padding:0 22px}.top .wrap{justify-content:center}.top span:last-child,header nav{display:none}header{height:76px}.brand-text strong{font-size:18px}.hero-grid,.intro,.story{grid-template-columns:1fr;gap:35px}.hero{min-height:auto}.hero-grid{padding:55px 0}.hero-art{display:none}.hero h1{font-size:50px}.proof{gap:14px}.stat-grid,.values,.treatments,.reviews-grid,.footer-main{grid-template-columns:1fr}.stat{border:0;border-bottom:1px solid rgba(255,255,255,.16);padding:18px 0}.values{gap:0}.value{border-right:0;border-bottom:1px solid var(--line);padding:20px 0;margin:0}.care-head,.reviews-top{display:block}.story-visual{height:330px}section{padding:72px 0}.reviews{padding:70px 0}.footer-main{gap:25px}.footer-bottom{margin-top:40px;display:block}.footer-bottom span{display:block;margin:7px 0}.hero-actions{flex-wrap:wrap}.cta{padding:13px 17px}}
+
+    :root{
+      --ink:#132631;        /* navy exato da logo */
+      --deep:#0c1a22;
+      --blue:#1b6079;
+      --aqua:#96c6cf;
+      --brass:#b3882a;
+      --paper:#f8f8f3;
+      --sand:#e9e4d8;
+      --muted:#61747b;
+      --line:rgba(19,38,49,.15);
+      --ease:cubic-bezier(.22,.61,.36,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1180px;margin:auto;padding:0 32px}
+
+    /* ---------- reveal-on-scroll ---------- */
+    .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    .rv.in{opacity:1;transform:translateY(0)}
+    .rv2{transition-delay:.1s}.rv3{transition-delay:.2s}.rv4{transition-delay:.3s}
+    @media (prefers-reduced-motion: reduce){
+      .rv{opacity:1!important;transform:none!important;transition:none!important}
+      html{scroll-behavior:auto}
+    }
+
+    /* ---------- brand mark ---------- */
+    .mark{display:block;line-height:0;color:var(--ink)}
+    .mark svg{display:block}
+
+    .top{background:var(--deep);color:#edf5f3;padding:13px 0;font-size:12px;letter-spacing:.04em}
+    .top .wrap{display:flex;justify-content:space-between;gap:16px}
+    .top span:last-child{opacity:.82}
+
+    header{
+      height:86px;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:20;background:var(--paper);
+      transition:box-shadow .3s var(--ease),height .3s var(--ease);
+    }
+    header.scrolled{box-shadow:0 8px 24px rgba(19,38,49,.1)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .mark svg{width:36px;height:36px}
+    .brand-text{line-height:1}
+    .brand-text strong{display:block;font-family:"Playfair Display",serif;font-size:21px;font-weight:600;letter-spacing:-.04em}
+    .brand-text small{text-transform:uppercase;font-size:8px;letter-spacing:.18em;color:var(--muted)}
+    header nav{font-size:13px;color:#365b66;white-space:nowrap}
+    header nav a{display:inline-block;margin:0 14px;position:relative}
+    header nav a:first-child{margin-left:0}
+    header nav a:last-child{margin-right:0}
+    header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:right .25s var(--ease)}
+    header nav a:hover{color:var(--ink)}
+    header nav a:hover:after{right:0}
+
+    .cta{
+      display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);
+      background:var(--ink);color:#fff;padding:14px 21px;border-radius:2px;font-size:13px;font-weight:700;
+      transition:transform .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);
+    }
+    .cta:hover{transform:translateY(-2px);background:#0c4b60;box-shadow:0 10px 22px rgba(19,38,49,.28)}
+    .cta.light{background:transparent;color:var(--ink)}
+
+    .hero{min-height:610px;position:relative;overflow:hidden;background:linear-gradient(112deg,#e4ece8 0%,#f8f8f3 50%,#dae9e7 100%)}
+    .hero:after{content:"";position:absolute;width:610px;height:610px;border-radius:50%;right:-170px;bottom:-300px;background:rgba(27,96,121,.12)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;min-height:524px;align-items:center;gap:45px;position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700;color:#397187}
+    .eyebrow:before{content:"";width:32px;height:1px;background:currentColor}
+    .hero h1,.section-title{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-.055em;margin:17px 0;color:var(--deep)}
+    .hero h1{font-size:clamp(46px,6vw,75px);line-height:.98;max-width:680px}
+    .hero h1 em{font-style:italic;color:#28708a}
+    .hero p{max-width:520px;font-size:17px;line-height:1.65;color:#42616a;margin:0 0 29px}
+    .hero-actions{display:flex;align-items:center;gap:22px}
+    .text-link{font-weight:700;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:opacity .2s var(--ease)}
+    .text-link:hover{opacity:.65}
+
+    .hero-art{height:430px;position:relative}
+    .photo-shape{position:absolute;inset:13px 20px 0 64px;background:linear-gradient(155deg,#b9d9d6,#e9e5d8 52%,#397c90);border-radius:170px 170px 15px 15px;overflow:hidden}
+    .photo-shape:after{content:"";position:absolute;inset:37px;background:rgba(248,248,243,.22);border:1px solid rgba(255,255,255,.5);border-radius:140px 140px 9px 9px}
+    .mark-art{position:absolute;z-index:2;left:6px;bottom:22px;width:150px;height:150px;color:rgba(19,38,49,.85);filter:drop-shadow(0 14px 22px rgba(19,38,49,.18))}
+    .mark-art svg{width:100%;height:100%;display:block}
+    .art-label{position:absolute;z-index:3;right:0;bottom:32px;background:var(--paper);padding:15px 19px;width:185px;font-size:12px;line-height:1.5;color:#557079}
+    .art-label b{display:block;color:var(--ink);font-size:13px}
+    .proof{border-top:1px solid var(--line);padding:18px 0 20px;display:flex;gap:26px;align-items:center}
+    .stars{color:var(--brass);letter-spacing:2px;font-size:15px}
+    .proof strong{font-size:13px}
+    .proof span{font-size:12px;color:var(--muted)}
+
+    .stats{background:var(--deep);color:#fff;padding:49px 0}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+    .stat{padding:4px 38px;border-right:1px solid rgba(255,255,255,.18)}
+    .stat:first-child{padding-left:0}
+    .stat:last-child{border:0}
+    .stat b{font-family:"Playfair Display",serif;font-size:42px;font-weight:500;display:block;letter-spacing:-.06em}
+    .stat span{font-size:13px;line-height:1.5;opacity:.78;max-width:190px;display:block}
+
+    section{padding:110px 0}
+    .intro{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:end}
+    .section-title{font-size:clamp(37px,4vw,56px);line-height:1.05}
+    .intro p{line-height:1.75;color:#597078;margin:0 0 17px}
+    .values{padding-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:44px}
+    .value{padding:24px 24px 20px 0;border-right:1px solid var(--line);margin-right:24px}
+    .value:last-child{border:0}
+    .num{font-family:"Playfair Display",serif;font-size:18px;color:#4c92a2}
+    .value h3{font-size:16px;margin:18px 0 9px}
+    .value p{font-size:13px;line-height:1.55;color:#60777e;margin:0}
+
+    .care{background:#e8f0ed}
+    .care-head{display:flex;justify-content:space-between;align-items:end;gap:40px}
+    .care-head p{max-width:370px;color:#577079;font-size:14px;line-height:1.65}
+    .treatments{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:47px}
+    .treatment{border:1px solid rgba(19,38,49,.16);padding:25px 22px;min-height:150px;background:rgba(255,255,255,.35);transition:transform .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease)}
+    .treatment:hover{background:#fff;transform:translateY(-4px);box-shadow:0 14px 26px rgba(19,38,49,.12)}
+    .treatment i{font-style:normal;font-family:"Playfair Display",serif;color:#4c92a2;font-size:22px}
+    .treatment h3{margin:25px 0 0;font-size:16px}
+    .care-note{font-size:12px;color:#6d8185;margin:20px 0 0}
+
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .story-visual{height:430px;background:linear-gradient(155deg,#174d5c,#8dbec2);position:relative;overflow:hidden}
+    .story-mark{position:absolute;z-index:1;right:-40px;top:-40px;width:320px;height:320px;color:rgba(255,255,255,.16)}
+    .story-mark svg{width:100%;height:100%;display:block}
+    .quote{background:var(--paper);position:absolute;z-index:2;left:35px;bottom:34px;padding:22px;width:230px;font-family:"Playfair Display",serif;font-size:21px;line-height:1.18}
+    .story p{color:#587078;line-height:1.75}
+    .signature{font-family:"Playfair Display",serif;font-style:italic;font-size:25px;margin-top:22px;color:#27677b}
+
+    .reviews{background:#fff;padding:100px 0}
+    .reviews-top{display:flex;justify-content:space-between;align-items:end}
+    .rating{font-family:"Playfair Display",serif;font-size:35px}
+    .rating small{font-family:"DM Sans",sans-serif;font-size:12px;color:#667a80;margin-left:8px}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+    .review{padding:30px;background:var(--paper);border-top:2px solid #9bc8cc;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+    .review:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(19,38,49,.1)}
+    .review p{font-family:"Playfair Display",serif;font-size:20px;line-height:1.36;margin:18px 0 27px}
+    .review b{font-size:13px}
+    .review span{font-size:12px;color:#6b8187;display:block;margin-top:4px}
+
+    footer{background:var(--deep);color:#ecf2f0;padding:89px 0 24px}
+    .footer-main{display:grid;grid-template-columns:1.35fr .65fr .65fr;gap:55px}
+    .footer-mark{color:rgba(236,242,240,.5);width:34px;height:34px;margin-bottom:20px}
+    .footer-mark svg{width:100%;height:100%;display:block}
+    .footer-main h2{font-family:"Playfair Display",serif;font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.05em;margin:0 0 22px}
+    .footer-main p,.footer-main li{font-size:13px;line-height:1.75;opacity:.76}
+    .footer-main ul{list-style:none;padding:0;margin:0}
+    .footer-main h4{text-transform:uppercase;font-size:10px;letter-spacing:.17em;margin:9px 0 15px;color:#98c6cb}
+    .footer-main a:hover{opacity:.8}
+    .footer-bottom{margin-top:70px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;font-size:11px;opacity:.62}
+
+    @media(max-width:760px){
+      .wrap{padding:0 22px}
+      .top .wrap{justify-content:center}
+      .top span:last-child,header nav{display:none}
+      header{height:76px}
+      .brand-text strong{font-size:18px}
+      .hero-grid,.intro,.story{grid-template-columns:1fr;gap:35px}
+      .hero{min-height:auto}
+      .hero-grid{padding:55px 0}
+      .hero-art{display:none}
+      .hero h1{font-size:50px}
+      .proof{gap:14px}
+      .stat-grid,.values,.treatments,.reviews-grid,.footer-main{grid-template-columns:1fr}
+      .stat{border:0;border-bottom:1px solid rgba(255,255,255,.16);padding:18px 0}
+      .values{gap:0}
+      .value{border-right:0;border-bottom:1px solid var(--line);padding:20px 0;margin:0}
+      .care-head,.reviews-top{display:block}
+      .story-visual{height:330px}
+      section{padding:72px 0}
+      .reviews{padding:70px 0}
+      .footer-main{gap:25px}
+      .footer-bottom{margin-top:40px;display:block}
+      .footer-bottom span{display:block;margin:7px 0}
+      .hero-actions{flex-wrap:wrap}
+      .cta{padding:13px 17px}
+    }
   </style>
 </head>
 <body>
+  <!-- logo real do cliente, referenciada via <use> a partir de um único <symbol> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="brand-mark" viewBox="0 0 204 204">
+      <path fill="currentColor" d="M 101.28 149.41 C101.99,153.57 102.06,156.32 101.45,156.88 C100.11,158.13 89.52,154.46 84.48,150.98 C74.38,144.04 70.30,135.97 71.46,125.25 C72.52,115.38 72.44,113.96 70.53,109.00 C69.23,105.62 68.91,102.51 69.24,96.50 C69.76,87.07 73.06,78.98 80.26,69.50 C85.36,62.80 99.28,48.46 102.22,46.88 C103.84,46.02 105.45,47.16 113.14,54.68 C130.12,71.27 137.04,82.93 137.81,96.25 C138.16,102.40 137.82,105.34 136.14,110.31 C134.45,115.32 134.22,117.28 135.01,120.03 C137.92,130.18 134.69,140.49 126.23,148.10 C121.11,152.70 111.96,157.00 107.28,157.00 C104.76,157.00 104.75,156.95 105.41,150.75 C106.49,140.61 110.84,132.90 121.05,123.00 L 129.82 114.50 L 125.66 107.40 C123.37,103.49 120.19,98.54 118.58,96.40 C111.26,86.61 104.67,79.00 103.52,79.00 C101.11,79.00 85.97,98.77 79.77,110.00 L 77.29 114.50 L 85.94 123.00 C95.74,132.63 99.52,139.13 101.28,149.41 ZM 131.00 109.66 C131.00,111.81 131.97,111.21 133.03,108.41 C133.58,106.99 134.05,102.37 134.09,98.16 C134.17,89.53 132.52,84.66 126.27,75.17 C121.96,68.64 105.32,51.00 103.45,51.00 C101.27,51.00 83.09,71.00 79.01,77.89 C73.60,87.02 71.79,94.45 72.96,102.73 C73.85,109.02 74.88,111.59 75.65,109.46 C77.91,103.21 100.89,74.00 103.55,74.00 C106.53,74.00 131.00,105.78 131.00,109.66 ZM 114.77 165.49 C108.80,166.90 99.81,167.29 95.50,166.32 C78.01,162.41 65.75,153.41 58.95,139.50 C53.63,128.63 52.75,118.20 56.07,105.44 C57.99,98.04 64.45,85.00 66.18,85.00 C67.42,85.00 65.90,91.12 63.44,96.04 C52.34,118.29 58.48,142.75 78.37,155.52 C87.89,161.63 94.23,163.30 106.00,162.81 C116.87,162.36 123.63,159.84 132.63,152.90 C149.23,140.09 153.60,117.64 143.71,96.00 C142.32,92.97 140.88,89.43 140.49,88.13 C139.29,84.09 142.20,86.14 145.56,91.71 C149.91,98.91 152.04,106.18 152.70,116.06 C154.28,139.66 138.80,159.83 114.77,165.49 ZM 109.42 148.78 C108.85,152.32 109.01,153.00 110.41,153.00 C115.30,153.00 126.54,144.57 129.75,138.50 C132.99,132.37 133.50,120.00 130.52,120.00 C129.84,120.00 126.38,122.67 122.82,125.93 C115.81,132.35 110.64,141.17 109.42,148.78 ZM 90.41 150.65 C96.05,153.90 97.58,153.41 97.19,148.46 C96.65,141.58 92.51,134.24 85.00,126.86 C81.16,123.09 77.34,120.00 76.51,120.00 C75.31,120.00 75.00,121.41 75.00,126.80 C75.00,138.04 78.86,144.00 90.41,150.65 Z"/>
+    </symbol>
+  </svg>
+
   <div class="top"><div class="wrap"><span>São Lourenço · Minas Gerais</span><span>Segunda a sexta-feira · 8h às 18h</span></div></div>
-  <div class="hero"><div class="wrap"><header><a class="brand" href="#inicio" aria-label="Espaço Elias Affonso"><span class="mark"></span><span class="brand-text"><strong>Espaço Elias Affonso</strong><small>Clínica Odontológica</small></span></a><nav><a href="#clinica">A clínica</a><a href="#cuidados">Cuidados</a><a href="#depoimentos">Depoimentos</a></nav><a class="cta" href="https://wa.me/553533324286?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noreferrer">Agendar avaliação</a></header>
-    <main id="inicio" class="hero-grid"><div><div class="eyebrow">Desde 2009, cuidando de sorrisos</div><h1>Seu sorriso, <em>cuidado</em> por inteiro.</h1><p>Odontologia com experiência, escuta e um atendimento que faz você se sentir seguro em cada etapa.</p><div class="hero-actions"><a class="cta" href="https://wa.me/553533324286?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noreferrer">Quero agendar uma avaliação</a><a class="text-link" href="#clinica">Conheça a clínica</a></div></div><div class="hero-art"><div class="photo-shape"></div><div class="leaf-art"></div><div class="art-label"><b>Um novo conceito em odontologia</b>Para cuidar de cada sorriso com atenção e proximidade.</div></div></main>
-    <div class="proof"><span class="stars">★★★★★</span><strong>5,0 no Google</strong><span>· 89 avaliações de pacientes</span></div></div></div>
-  <div class="stats"><div class="wrap stat-grid"><div class="stat"><b>2009</b><span>cuidando de histórias e devolvendo sorrisos</span></div><div class="stat"><b>5,0 ★</b><span>avaliação média no Google, com 89 avaliações</span></div><div class="stat"><b>São Lourenço</b><span>atendimento próximo no coração do Sul de Minas</span></div></div></div>
-  <section id="clinica"><div class="wrap"><div class="intro"><div><div class="eyebrow">O Espaço</div><h2 class="section-title">Mais do que tratar dentes. Cuidar de pessoas.</h2></div><div><p>No Espaço Elias Affonso, cada tratamento começa com atenção: entender suas necessidades, explicar cada escolha e tornar a experiência odontológica mais tranquila.</p><p>Uma clínica construída para unir conhecimento, acolhimento e o compromisso de ajudar você a voltar a sorrir.</p></div></div><div class="values"><div class="value"><span class="num">01</span><h3>Experiência</h3><p>Uma história de cuidado odontológico desde 2009.</p></div><div class="value"><span class="num">02</span><h3>Especialistas</h3><p>Profissionais com formação e dedicação a diferentes necessidades.</p></div><div class="value"><span class="num">03</span><h3>Proximidade</h3><p>Orientação clara, atendimento cuidadoso e escuta em cada consulta.</p></div><div class="value"><span class="num">04</span><h3>Confiança</h3><p>Uma clínica reconhecida por pacientes na região.</p></div></div></div></section>
-  <section id="cuidados" class="care"><div class="wrap"><div class="care-head"><div><div class="eyebrow">Cuidado completo</div><h2 class="section-title">Um plano para o seu sorriso.</h2></div><p>Do cuidado preventivo a tratamentos que devolvem função, conforto e autoestima, a clínica acompanha cada etapa da sua jornada.</p></div><div class="treatments"><div class="treatment"><i>01</i><h3>Implantes dentários</h3></div><div class="treatment"><i>02</i><h3>Tratamento de canal</h3></div><div class="treatment"><i>03</i><h3>Ortodontia</h3></div><div class="treatment"><i>04</i><h3>Cuidados preventivos</h3></div></div><p class="care-note">Alguns dos cuidados oferecidos pela clínica. Na avaliação, a equipe indica o tratamento adequado para você.</p></div></section>
-  <section><div class="wrap story"><div class="story-visual"><div class="quote">“O cuidado começa antes mesmo da sua chegada.”</div></div><div><div class="eyebrow">Uma clínica com história</div><h2 class="section-title">Conhecimento, experiência e um cuidado genuíno.</h2><p>Há anos, o Espaço Elias Affonso faz parte da vida de pacientes que buscam um atendimento humano e criterioso. Porque bons resultados também começam com confiança.</p><div class="signature">Espaço Elias Affonso</div></div></div></section>
-  <section id="depoimentos" class="reviews"><div class="wrap"><div class="reviews-top"><div><div class="eyebrow">Depoimentos reais</div><h2 class="section-title">Quem passa por aqui,<br>sente a diferença.</h2></div><div class="rating">5,0 <span class="stars">★★★★★</span><small>89 avaliações</small></div></div><div class="reviews-grid"><article class="review"><span class="stars">★★★★★</span><p>“O resultado da minha prótese de porcelana ficou idêntico ao dente natural.”</p><b>Juliana Souza</b><span>Avaliação no Google</span></article><article class="review"><span class="stars">★★★★★</span><p>“O consultório é organizado, limpo e passa muita confiança.”</p><b>Ana Cristina Oliveira</b><span>Avaliação no Google</span></article><article class="review"><span class="stars">★★★★★</span><p>“A única clínica odontológica que tenho confiança no Sul de Minas.”</p><b>Thiago Alves</b><span>Avaliação no Google</span></article></div></div></section>
-  <footer><div class="wrap"><div class="footer-main"><div><h2>Seu sorriso merece um cuidado especial.</h2><a class="cta" href="https://wa.me/553533324286?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noreferrer">Falar pelo WhatsApp</a></div><div><h4>Visite-nos</h4><p>Av. Dr. Getúlio Vargas, 239 — Sala 01<br>Centro · São Lourenço/MG</p></div><div><h4>Contato</h4><ul><li>(35) 3332-4286</li><li>Segunda a sexta · 8h às 18h</li><li><a href="https://www.instagram.com/espacoeliasaffonso/" target="_blank" rel="noreferrer">@espacoeliasaffonso</a></li></ul></div></div><div class="footer-bottom"><span>Espaço Elias Affonso · Clínica Odontológica</span><span>Protótipo conceitual</span></div></div></footer>
+
+  <div class="hero">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#inicio" aria-label="Espaço Elias Affonso">
+          <span class="mark"><svg viewBox="0 0 204 204"><use href="#brand-mark"/></svg></span>
+          <span class="brand-text"><strong>Espaço Elias Affonso</strong><small>Clínica Odontológica</small></span>
+        </a>
+        <nav><a href="#clinica">A clínica</a><a href="#cuidados">Cuidados</a><a href="#depoimentos">Depoimentos</a></nav>
+        <a class="cta" href="https://wa.me/553533324286?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noreferrer">Agendar avaliação</a>
+      </header>
+
+      <main id="inicio" class="hero-grid">
+        <div>
+          <div class="eyebrow rv">Desde 2009, cuidando de sorrisos</div>
+          <h1 class="rv rv2">Seu sorriso, <em>cuidado</em> por inteiro.</h1>
+          <p class="rv rv3">Odontologia com experiência, escuta e um atendimento que faz você se sentir seguro em cada etapa.</p>
+          <div class="hero-actions rv rv4">
+            <a class="cta" href="https://wa.me/553533324286?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noreferrer">Quero agendar uma avaliação</a>
+            <a class="text-link" href="#clinica">Conheça a clínica</a>
+          </div>
+        </div>
+        <div class="hero-art rv rv3">
+          <div class="photo-shape"></div>
+          <div class="mark-art"><svg viewBox="0 0 204 204"><use href="#brand-mark"/></svg></div>
+          <div class="art-label"><b>Um novo conceito em odontologia</b>Para cuidar de cada sorriso com atenção e proximidade.</div>
+        </div>
+      </main>
+
+      <div class="proof rv"><span class="stars">★★★★★</span><strong>5,0 no Google</strong><span>· 89 avaliações de pacientes</span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap stat-grid">
+      <div class="stat rv"><b>2009</b><span>cuidando de histórias e devolvendo sorrisos</span></div>
+      <div class="stat rv rv2"><b>5,0 ★</b><span>avaliação média no Google, com 89 avaliações</span></div>
+      <div class="stat rv rv3"><b>São Lourenço</b><span>atendimento próximo no coração do Sul de Minas</span></div>
+    </div>
+  </div>
+
+  <section id="clinica">
+    <div class="wrap">
+      <div class="intro">
+        <div class="rv"><div class="eyebrow">O Espaço</div><h2 class="section-title">Mais do que tratar dentes. Cuidar de pessoas.</h2></div>
+        <div class="rv rv2">
+          <p>No Espaço Elias Affonso, cada tratamento começa com atenção: entender suas necessidades, explicar cada escolha e tornar a experiência odontológica mais tranquila.</p>
+          <p>Uma clínica construída para unir conhecimento, acolhimento e o compromisso de ajudar você a voltar a sorrir.</p>
+        </div>
+      </div>
+      <div class="values">
+        <div class="value rv"><span class="num">01</span><h3>Experiência</h3><p>Uma história de cuidado odontológico desde 2009.</p></div>
+        <div class="value rv rv2"><span class="num">02</span><h3>Especialistas</h3><p>Profissionais com formação e dedicação a diferentes necessidades.</p></div>
+        <div class="value rv rv3"><span class="num">03</span><h3>Proximidade</h3><p>Orientação clara, atendimento cuidadoso e escuta em cada consulta.</p></div>
+        <div class="value rv rv4"><span class="num">04</span><h3>Confiança</h3><p>Uma clínica reconhecida por pacientes na região.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuidados" class="care">
+    <div class="wrap">
+      <div class="care-head">
+        <div class="rv"><div class="eyebrow">Cuidado completo</div><h2 class="section-title">Um plano para o seu sorriso.</h2></div>
+        <p class="rv rv2">Do cuidado preventivo a tratamentos que devolvem função, conforto e autoestima, a clínica acompanha cada etapa da sua jornada.</p>
+      </div>
+      <div class="treatments">
+        <div class="treatment rv"><i>01</i><h3>Implantes dentários</h3></div>
+        <div class="treatment rv rv2"><i>02</i><h3>Tratamento de canal</h3></div>
+        <div class="treatment rv rv3"><i>03</i><h3>Ortodontia</h3></div>
+        <div class="treatment rv rv4"><i>04</i><h3>Cuidados preventivos</h3></div>
+      </div>
+      <p class="care-note rv">Alguns dos cuidados oferecidos pela clínica. Na avaliação, a equipe indica o tratamento adequado para você.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap story">
+      <div class="story-visual rv">
+        <div class="story-mark"><svg viewBox="0 0 204 204"><use href="#brand-mark"/></svg></div>
+        <div class="quote">"O cuidado começa antes mesmo da sua chegada."</div>
+      </div>
+      <div class="rv rv2">
+        <div class="eyebrow">Uma clínica com história</div>
+        <h2 class="section-title">Conhecimento, experiência e um cuidado genuíno.</h2>
+        <p>Há anos, o Espaço Elias Affonso faz parte da vida de pacientes que buscam um atendimento humano e criterioso. Porque bons resultados também começam com confiança.</p>
+        <div class="signature">Espaço Elias Affonso</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" class="reviews">
+    <div class="wrap">
+      <div class="reviews-top">
+        <div class="rv"><div class="eyebrow">Depoimentos reais</div><h2 class="section-title">Quem passa por aqui,<br>sente a diferença.</h2></div>
+        <div class="rating rv rv2">5,0 <span class="stars">★★★★★</span><small>89 avaliações</small></div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review rv"><span class="stars">★★★★★</span><p>"O resultado da minha prótese de porcelana ficou idêntico ao dente natural."</p><b>Juliana Souza</b><span>Avaliação no Google</span></article>
+        <article class="review rv rv2"><span class="stars">★★★★★</span><p>"O consultório é organizado, limpo e passa muita confiança."</p><b>Ana Cristina Oliveira</b><span>Avaliação no Google</span></article>
+        <article class="review rv rv3"><span class="stars">★★★★★</span><p>"A única clínica odontológica que tenho confiança no Sul de Minas."</p><b>Thiago Alves</b><span>Avaliação no Google</span></article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div>
+          <span class="footer-mark"><svg viewBox="0 0 204 204"><use href="#brand-mark"/></svg></span>
+          <h2>Seu sorriso merece um cuidado especial.</h2>
+          <a class="cta" href="https://wa.me/553533324286?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noreferrer">Falar pelo WhatsApp</a>
+        </div>
+        <div>
+          <h4>Visite-nos</h4>
+          <p>Av. Dr. Getúlio Vargas, 239 — Sala 01<br>Centro · São Lourenço/MG</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li>(35) 3332-4286</li>
+            <li>Segunda a sexta · 8h às 18h</li>
+            <li><a href="https://www.instagram.com/espacoeliasaffonso/" target="_blank" rel="noreferrer">@espacoeliasaffonso</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>Espaço Elias Affonso · Clínica Odontológica</span><span>Protótipo conceitual</span></div>
+    </div>
+  </footer>
+
+  <script>
+    // header reage ao scroll
+    var hd = document.querySelector('header');
+    window.addEventListener('scroll', function(){
+      hd.classList.toggle('scrolled', window.scrollY > 8);
+    }, {passive:true});
+
+    // scroll-reveal
+    var els = document.querySelectorAll('.rv');
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    } else {
+      els.forEach(function(el){ el.classList.add('in'); });
+    }
+  </script>
 </body>
 </html>
